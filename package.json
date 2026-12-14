@@ -13,6 +13,6 @@
     "lint": "eslint --max-warnings=0 ."
   },
   "devDependencies": {
-    "eslint": "10.14.0"
+    "eslint": "10.17.0"
   }
 }
