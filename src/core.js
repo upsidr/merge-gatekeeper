@@ -14,15 +14,15 @@ const SUCCESS_CONCLUSIONS = new Set(["success", "neutral"]);
 const SKIPPED_CONCLUSION = "skipped";
 
 /**
- * Parses the comma-separated `ignored` input. Blank entries are dropped and
- * each name is trimmed.
+ * Parses the `ignored` input, a list separated by commas, newlines or both.
+ * Blank entries are dropped and each name is trimmed.
  * @param {string | undefined} input
  * @returns {string[]}
  */
 export function parseIgnored(input) {
   if (!input) return [];
   return input
-    .split(",")
+    .split(/[,\n]/)
     .map((s) => s.trim())
     .filter((s) => s.length > 0);
 }

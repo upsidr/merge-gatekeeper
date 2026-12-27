@@ -23,6 +23,11 @@ describe("parseIgnored (Go: WithIgnoredJobs)", () => {
     assert.deepEqual(parseIgnored("job-01,job-02"), ["job-01", "job-02"]);
     assert.deepEqual(parseIgnored(" job-01 , job-02 "), ["job-01", "job-02"]);
   });
+  test("accepts one job per line", () => {
+    assert.deepEqual(parseIgnored("job-01\njob 02\n"), ["job-01", "job 02"]);
+    assert.deepEqual(parseIgnored("job-01\r\njob-02\r\n"), ["job-01", "job-02"]);
+    assert.deepEqual(parseIgnored("job-01,\njob-02, job-03\n\njob-04"), ["job-01", "job-02", "job-03", "job-04"]);
+  });
   test("malformed input is handled", () => {
     assert.deepEqual(parseIgnored(","), []);
     assert.deepEqual(parseIgnored("job-01,,job-02,"), ["job-01", "job-02"]);
