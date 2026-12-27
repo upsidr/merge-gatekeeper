@@ -24,7 +24,7 @@ inputs:
     required: false
     default: "0"
   ignored:
-    description: "set ignored jobs (comma-separated list)"
+    description: "set ignored jobs (list separated by commas or newlines)"
     required: false
     default: ""
   ref:
